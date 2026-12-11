@@ -1,0 +1,154 @@
+%---------- Inleiding ---------------------------------------------------------
+
+% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
+% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
+% andere student?
+% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
+
+%\paragraph{Opmerking}
+
+% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
+% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
+% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
+% 
+
+\section{Inleiding}%
+\label{sec:inleiding}
+GitHub-repository: \url{https://github.com/DuponJarne/bachelorproef-24flow-xai}
+
+
+\begin{itemize}
+	\item 
+	
+	Maakbedrijven die werken in een high-mix, low-volume (HMLV)-omgeving produceren klantgericht en in kleine batches. Om hierbij snel op wisselende klantvragen in te spelen, is het verkorten van doorlooptijden essentieel \autocite{Suri2025}. Binnen Quick Response Manufacturing (QRM) wordt die doorlooptijd gemeten met Manufacturing Critical-path Time (MCT): de kalendertijd vanaf het moment dat een klant een order plaatst, langs het kritieke pad, tot de levering van het eerste afgewerkte eindproduct \autocite{Suri2025}.
+	
+	Het platform 24Flow ondersteunt HMLV-maakbedrijven bij het plannen en opvolgen van hun productie en beschikt daarvoor over een MCT-module. Hoewel deze module historische doorlooptijden vastlegt, blijft de huidige toepassing beperkt en worden de gegevens niet omgezet in een concreet actieplan. Deze beperking wordt ook aangehaald door \textcite{Bertolini2021}. Ook al geeft MCT een beeld van tijdsverliezen binnen een productieproces, maakt de metriek onvoldoende duidelijk welke specifieke verliesfactoren hieraan bijdragen. Hierdoor is het moeilijk om een verbeterplan te bepalen.
+	
+	Tegelijkertijd worden productieomgevingen steeds complexer en genereren ze grote hoeveelheden procesdata. Al klinkt op het eerste gezicht positief, zorgt het vaak voor een uitdaging. Zo concludeert \textcite{Wuest2016} dat er pas echt voordeel uit gehaald kan worden wanneer er de juiste ondersteuning aan word gegeven.
+	
+	Ontwikkelingen binnen de informatica en wiskunde, samen met softwaretools voor bijvoorbeeld machine learning, bieden bedrijven het potentieel om deze groeiende hoeveelheid data duurzaam te benutten \autocite{Wuest2016}.
+	\item 
+	Dit toegepast onderzoek richt zich op de softwareontwikkelaars en data-analisten van 24Flow en op de productieplanners bij hun industriële klanten
+	\item 
+	De centrale onderzoeksvraag van dit onderzoek is: In welke mate kan een explainable AI-gedreven analyselaag, geïntegreerd in een Full Stack webapplicatie, historische MCT-data binnen 24Flow omzetten in concrete en datagedreven proces- en doorlooptijd-verbetervoorstellen?
+	
+	Om deze onderzoeksvraag te beantwoorden, worden de volgende deelvragen gesteld:
+	
+	Deelvragen probleemdomein:
+	\begin{itemize}
+		\item Welke factoren en parameters in de historische MCT-gegevens van 24Flow hebben de grootste invloed op productieprocessen en doorlooptijdvertragingen?
+		\item Wat zijn de beperkingen van de huidige beschrijvende MCT-rapportages binnen 24Flow bij het bieden van procesbeslissingen door productieplanners?
+		\item Welke datakwaliteitsproblemen komen voor in de ruwe MCT-productiegegevens van 24Flow en welke opschonings- en datavoorbereidingsstappen zijn nodig voor geautomatiseerde analyse?
+	\end{itemize}
+	
+	Deelvragen oplossingsdomein:
+	\begin{itemize}
+		\item Welke machine learning-modellen leveren de meest nauwkeurige voorspellingen op MCT-data van 24Flow?
+		\item Op welke manier kunnen Explainable AI-technieken samen met aanbevelingslogica, de voorspellingen van het geselecteerde model interpreteerbaar maken en daaruit verbeteringsvoorstellen formuleren?
+		\item Welke software-architectuur is het beste om deze AI-analyselaag via een schaalbare REST API te integreren in een webdashboard?
+	\end{itemize}
+	\item de onderzoeksdoelstelling
+	Met de inzichten uit deze deelvragen en de literatuurstudie levert dit onderzoek twee concrete resultaten op: ten eerste een kwantitatieve benchmark op basis van de historische MCT-data van 24Flow om te bepalen welk machine learning-model de meest nauwkeurige voorspellingen behaalt. Ten tweede een reproduceerbaar proof-of-concept (PoC). Dit PoC bestaat uit een Full Stack webdashboard gekoppeld aan een AI-analyselaag die vertragingsoorzaken bepaalt en verbeteracties voorstelt.
+	
+	Binnen dit onderzoek blijft de analyse beperkt tot historische, tabulaire MCT-data uit 24Flow. Het onderzoek is geslaagd wanneer het PoC nauwkeurige voorspellingen oplevert en concrete verbetervoorstellen genereert die door 24Flow als bruikbaar worden beoordeeld.
+	
+	De rest van dit voorstel is als volgt opgebouwd. Hoofdstuk~\ref{sec:literatuurstudie} bespreekt de stand van zaken voor het probleem- en oplossingsdomein. Hoofdstuk~\ref{sec:methodologie} behandelt het stappenplan, de gebruikte technologieën en de tijdsplanning. Tot slot worden in  hoofdstuk~\ref{sec:verwachte_resultaten} de verwachte resultaten en de meerwaarde voor 24Flow gegeven.
+	
+\end{itemize}
+
+
+
+%---------- Stand van zaken ---------------------------------------------------
+
+\section{Literatuurstudie}%
+\label{sec:literatuurstudie}
+
+
+Om een antwoord te formuleren op de hoofdonderzoeksvraag, is het belangrijk om alle nodige informatie over de deelvragen te weten. Dit hoofdstuk bespreekt de huidige stand van zaken voor het probleem- en oplossingsdomein van dit onderzoek. Het eerste deel van de literatuurstudie bespreekt de opbouw van Manufacturing Critical-path Time (MCT), bestaande analysemethoden en datakwaliteit in productieomgevingen (deelvragen probleemdomein 1 tot 3). Daarna volgt machine learning voor doorlooptijdvoorspelling, Explainable AI als basis voor aanbevelingslogica en schaalbare integratie-architecturen (deelvragen oplossingsdomein 1 tot 3).
+
+\subsection{Probleemdomein: MCT, bestaande analysemethoden en datakwaliteit}
+
+Volgens \textcite{Suri2025} vormt het verkorten van doorlooptijden in high-mix, low-volume (HMLV)-maakbedrijven een factor voor concurrentievoordeel en winstgevendheid. Binnen Quick Response Manufacturing (QRM) wordt die doorlooptijd gemeten met Manufacturing Critical-path Time (MCT): de kalendertijd vanaf het moment dat een klant een order plaatst, langs het kritieke pad, tot de levering van het eerste afgewerkte eindproduct. In tegenstelling tot metingen die pas bij de fysieke bewerking beginnen, omvat MCT ook voorbereidende stappen, logistiek, levering en alle wacht-, rij- en verplaatsingsvertragingen.
+
+In HMLV kan vraagvariabiliteit niet zomaar worden weggenomen. Daarom is er volgens \textcite{Suri2025} zeker nood aan een capaciteitsbuffer bij bottleneckbewerkingen om de doorstroming te bewaken in plaats van volledig te focussen op machinebezetting.
+
+Ook al maakt MCT tijdsverliezen op procesniveau zichtbaar, geeft de metriek geen inzicht in het afzonderlijke aandeel van individuele verliesoorzaken. Om dat tekort aan te pakken, ontwikkelden \textcite{Bertolini2021} Project Time Deployment (PTD), een methode die MCT combineert met Manufacturing Cost Deployment (MCD), maar verliezen uitdrukt in verloren doorlooptijd in plaats van kosten. Een team vult vier matrices (A tot en met D) in. Zo zet het team de tijdsverliezen en hun oorzaken op een rij, berekent het de verloren tijd en bepaalt het welke verbeteracties voorrang krijgen. Die aanpak verschilt veel van een geautomatiseerde AI-analyselaag aangezien PTD niet data-intensief is opgezet en handmatige registraties nodig heeft \autocite{Bertolini2021}.
+
+Ruwe productiedata zijn echter zelden direct bruikbaar voor machine learning. Volgens \textcite{Xie2025} bevatten industriële datasets vaak ontbrekende waarden, duplicaten, uitschieters, ruis, inconsistenties en irrelevante informatie. Om modellen betrouwbaar te trainen, zijn gerichte opschoningsstappen nodig, waaronder het verwijderen of imputeren van ontbrekende waarden, deduplicatie, outlierdetectie, ruisonderdrukking, het standaardiseren van formaten en het verwijderen van irrelevante observaties en variabelen. Zelfs met de voortuitgang in machine learning, tonen studies aan dat dataproblemen nog steeds de voornaamste drempel vormen voor de inzet van machine learning in productieomgevingen \autocite{Xie2025}.
+
+\subsection{Oplossingsdomein: machine learning, Explainable AI en integratie}
+
+Wanneer de ruwe data is opgeschoond, kan deze gebruikt worden om doorlooptijden geautomatiseerd te modelleren. Traditionele methoden zijn hiervoor blijkbaar onvoldoende. Volgens \textcite{Wolter2025} zijn gebruikelijke methoden voor het bepalen van geplande doorlooptijden in make-to-order-productie niet voldoende bij wisselende omstandigheden, doordat ze uitgaan van vereenvoudigde aannames en een beperkt aantal invoerfactoren . Machine learning biedt hierbij volgens hen meer mogelijkheden doordat modellen een breed bereik aan parameters tegelijk verwerken. Zo beschrijven \textcite{Wuest2016} dat datagedreven machine learning-technieken niet-lineaire patronen kunnen herkennen in complexe productieomgevingen.
+
+Om doorlooptijden concreet te voorspellen op tabulaire productiedata, vergeleken \textcite{FloresHuaman2024} verschillende algorithmes. Het gaat hierbij om decision trees, random forest, Ridge-regressie, Lasso-regressie, Elastic Net, support vector regression, gradient boosting, XGBoost, LightGBM en multilayer perceptron, waarbij gradient boosting-algoritmen het meest effectief bleken in het voorspellen van bewerkingstijden en het optimaliseren van de inzet van middelen. Zij beoordeelden de effectiviteit van de voorspellingsmodellen via verschillende metrieken zoals Mean Absolute Error (MAE), Root Mean Squared Error (RMSE) en de determinatiecoëfficiënt ($R^2$). \textcite{Wolter2025} bevestigen dat RMSE, MAE, MSE en $R^2$ veelgebruikte evaluatiemetrieken zijn. Over de modellen zelf, vormen volgens \textcite{Wolter2025} de boommodellen zoals Random Forest en decision trees tweede grootste groep. Daarbij presteren minder complexe modellen in sommige gevallen zelf beter.
+
+Alleen een nauwkeurige voorspelling helpt een productieplanner nog niet aan een concreet verbeterplan, omdat complexe modellen vaak als een black box werken en niet tonen hoe een voorspelling wordt opgebouwd. Volgens \textcite{Wolter2025} vergroot Explainable AI (XAI) de transparantie en begrijpelijkheid. Dit wordt gedaan via feature importance, LIME, interpreteerbare modellen en SHAP. Deze methoden helpen om te begrijpen welke invloed variabelen hebben op de voorspellingen van het model. Bij LIME worden individuele voorspellingen volgens \textcite{Lundberg2017} lokaal benaderd, terwijl zij SHAP (SHapley Additive exPlanations) uitwerkten als een speltheoretisch raamwerk met vaste theoretische eigenschappen dat per voorspelling een belangrijkheidswaarde toekent aan elke invoervariabele. 
+
+Volgens \textcite{Wolter2025} wordt XAI zelden gebruikt om te bepalen welke invoervariabelen het meeste invloed hebben in een voorspellingsmodel voor doorlooptijden. In de studies zou het meestal gaan om boommodellen, terwijl \textcite{Hiller2024} SHAP gebruiken om de belangrijkste invoervariabelen uit het model te halen. Aan de hand van de gemiddelde absoluten SHAP-waarde tonen zij hoeveel invloed een individuele variabele op de voorspelling heeft. Dit vullen zij aandit aan met lokale uitleg via een waterfall-diagram om per order na te gaan hoe variabelen de voorspelde doorlooptijd verhogen of verlagen. Zo kunnen ze nagaan of deze resultaat kloppen met de kennis over het proces. \textcite{Hiller2024} gebruiken SHAP dus om voorspellingen te verklaren en te verifiëren aan de proceskennis, maar gebruiken die SHAP-waarden nog niet automatisch naar concrete verbeteracties voor productieplanners.
+
+Om zo’n AI-analyselaag bruikbaar te maken binnen een webdashboard van 24Flow, is een geschikte architectuur nodig. \textcite{Kreuzberger2023} beschrijven hiervoor een aparte model serving-component die zowel real-time voorspellingen als voorspellingen op grote datavolumes kan uitvoeren. Zo’n model wordt met behulp van containers, zoals Docker, verpakt en via een REST API beschikbaar gemaakt voor externe applicaties.
+
+In dit onderzoek wordt die serving-laag ingezet om modelvoorspellingen en SHAP-uitleg via een REST API aan een Full Stack webdashboard voor 24Flow te koppelen.
+
+De literatuur toont aan dat MCT-metingen tijdsverliezen zichtbaar maken, maar dat het vinden van de oorzaken vaak nog handmatig gebeurt. Na het vinden van de data kunnen machine learning en SHAP doorlooptijden voorspellen en verklaren. REST API maakt in een container de koppeling met een webdashboard mogelijk. Om die uitleg automatisch te vertalen naar verbeteracties voor planners ontbreekt nog. Hoofdstuk~\ref{sec:methodologie} werkt deze aanpak verder uit in een concreet onderzoeks- en ontwikkelingsplan.
+
+%---------- Methodologie ------------------------------------------------------
+\section{Methodologie}%
+\label{sec:methodologie}
+
+
+\subsection{Fase 1: data-analyse}
+
+Om de beperkingen van de huidige MCT-rapporten binnen 24Flow te achterhalen, worden interviews afgenomen bij softwareontwikkelaars en data-analisten. Op basis hiervan worden de concrete vereisten en succescriteria voor de analyselaag en het proof-of-concept vastgelegd.
+
+Daarnaast is er in deze fase nog nood aan het controleren van de ruwe MCT-dataset van 24Flow. Hiervoor wordt een Python script ontwikkeld om de dataset van 24Flow te controleren en voor te bereiden. De kwaliteitscontrole maakt gebruik van de veelvoorkomende fouttypes in datasets volgens \textcite{Xie2025}: ontbrekende waarden, duplicaten, uitschieters, ruis, formaatinconsistenties en irrelevante variabelen. Met deze informatie werkt het script de opschoning verder uit met deduplicatie, outlierdetectie en formaatstandaardisatie \autocite{Xie2025}. Via correlaties wordt dan onderzocht welke factoren het sterkst samenhangen met doorlooptijdvertragingen. Daarna splitst het script de dataset op in een trainings- en testset. Tot slot gebeurt de imputatie en het coderen van categorische variabelen op basis van de trainingsset.
+
+\subsection{Fase 2: Modelselectie en XAI-aanbevelingslogica}
+
+Op basis van studies uit de literatuurstudie \autocite{Wolter2025,FloresHuaman2024} worden vooraf geschikte machine learning-modellen voor tabulaire data geselecteerd. Daarnaast neemt het onderzoek een simpel model, zoals lineaire regressie, toe als baseline. Deze biedt als ondergrens om te bepalen of de complexere modellen effectief beter zijn.
+
+Deze voorspellingsmodellen worden via een geautomatiseerd Python-script op dezelfde dataverdeling getraind en geëvalueerd. De prestaties worden vergeleken aan de hand van MAE, RMSE en R². Op het best presterende model wordt SHAP \autocite{Lundberg2017,Hiller2024} toegepast om zowel te tonen hoeveel invloed variabelen over het geheel genomen op de voorspelling hebben als om per order na te gaan hoe variabelen de voorspelde doorlooptijd verhogen of verlagen. Tot slot wordt stap voor stap een regelgebaseerde aanbevelingsmodule uitgewerkt die de sterkste vertragingsfactoren per order linkt aan gerichte verbeteracties voor de planner.
+
+\subsection{Fase 3: Architectuur en Proof-of-Concept}
+
+Tot slot wordt de gevonden informatie gebruikt voor het opbouwen van een WebDashboard. Hierbij worden de getrainde MLpipeline, de SHAP-berekening en de aanbevelingslogica verpakt in een aparte model serving-component met een REST API. Deze API wordt gekoppeld aan een minimaal, functioneel Full Stack webdashboard waarin per order de voorspelling, de SHAPverklaring en het verbetervoorstel zichtbaar zijn. Om reproduceerbaarheid en repliceerbaarheid te garanderen, draaien de API en het dashboard in Docker-containers en staat alle code, scripts en configuratiebestanden, in een Git-repository.
+
+\subsection{Fase 4: validatie}
+
+Omdat de analyse beperkt blijft tot historische data, wordt de bruikbaarheid van het PoC gevalideerd via een evaluatie van ontwikkelaars en domeinexperten van 24Flow. Aan de hand van historische orders beoordelen zij of de bepaalde vertragingsfactoren en verbetervoorstellen inzetbaar zijn voor productieplanners.
+\onecolumn
+\subsection{Planning}
+\label{sec:planning}
+
+\begin{center}
+	\small
+	\begin{tabular}{@{}p{0.15\linewidth}p{0.23\linewidth}p{0.37\linewidth}p{0.25\linewidth}@{}}
+		\toprule
+		Fase / Mijlpaal & Periode / Deadline & Activiteiten & Concrete deliverables \\
+		\midrule
+		Start BP & \textbullet\ 15/02/2027 – 01/03/2027 (draft BP) \newline \textbullet\ 01/03/2027 – 19/03/2027 (mondelinge toelichting) & \textbullet\ Start BP op 15/02/2027 \newline \textbullet\ Literatuurstudie verder uitwerken en verdiepen \newline \textbullet\ Interviews afnemen bij 24Flow \newline \textbullet\ Dataverkenning en kwaliteitscontrole op MCT-data \newline \textbullet\ Draft BP indienen op 01/03/2027 \newline \textbullet\ Mondelinge toelichting (01/03/2027 – 19/03/2027) & \textbullet\ Uitgewerkte literatuurstudie \newline \textbullet\ Eerste vereisten en dataverkenning \newline \textbullet\ Ingediende draft BP \newline \textbullet\ Mondelinge toelichting \\
+		\midrule
+		Fase 1 \& 2 & Maart 2027 & \textbullet\ Opschoning en correlatieanalyse afronden \newline \textbullet\ Dataset opsplitsen in trainings- en testset \newline \textbullet\ Imputatie en encoding op de trainingsset afronden \newline \textbullet\ Modellen en baseline evalueren & \textbullet\ Voorbereidings- en evaluatiescripts \newline \textbullet\ Benchmarkscores \\
+		\midrule
+		Fase 3 & Maart – april 2027 (tot 03/05/2027 finale draft) & \textbullet\ Globale en lokale SHAP-waarden berekenen \newline \textbullet\ Aanbevelingsmodule uitwerken \newline \textbullet\ Analyselaag via FastAPI ontsluiten en koppelen aan het webdashboard \newline \textbullet\ Docker-containers en Git-repository opzetten \newline \textbullet\ Evaluatiesessies met 24Flow uitvoeren & \textbullet\ Proof-of-concept \newline \textbullet\ SHAP-analyse en aanbevelingsregels \newline \textbullet\ Verslag van de evaluatiesessies \\
+		\midrule
+		Afronding & \textbullet\ 03/05/2027 (finale draft) \newline \textbullet\ 28/05/2027 (indiening) \newline \textbullet\ EP2 (verdediging) & \textbullet\ Finale draft indienen op 03/05/2027 \newline \textbullet\ Tekst en referenties nalezen + aanpassen a.d.h.v gegeven feedback \newline \textbullet\ Definitieve bachelorproef en extra formulier indienen op 28/05/2027 & \textbullet\ Finale draft \newline \textbullet\ Definitieve bachelorproef \newline \textbullet\ Extra informatieformulier \newline \textbullet\ Onderzoeksposter en presentatieslides \\
+		\bottomrule
+	\end{tabular}
+	\textbf{Tabel 1:} Overzicht van de fases, deadlines, activiteiten en concrete deliverables van het onderzoek.
+	\label{tab:planning}
+\end{center}
+\twocolumn
+
+%---------- Verwachte resultaten ----------------------------------------------
+\section{Verwacht resultaat, conclusie}%
+\label{sec:verwachte_resultaten}
+
+\subsection{Verwachte resultaten}
+Naar verwachting presteren gradient boosting-modellen beter op MAE, RMSE en $R^2$ dan de lineaire baseline. Datagedreven machine learning-technieken kunnen namelijk niet-lineaire patronen herkennen in HMLV-data.
+
+Met SHAP wordt verwacht dat een beperkte groep variabelen het sterkst bijdraagt aan voorspelde vertragingen. De regelgebaseerde aanbevelingsmodule koppelt die vertragingsfactoren naar verwachting aan gerichte planneracties, waarbij 24Flow-experten in de evaluatiesessies de bruikbaarheid toetsen en randgevallen signaleren.
+
+\section{Conclusie}
+
+Voor 24Flow en productieplanners vertaalt de combinatie van voorspelling, SHAP-uitleg en aanbevelingsregels via REST API en webdashboard historische MCT-data naar concrete bijsturing per order. Indien de verwachtingen kloppen, toont het onderzoek dat een explainable AI-laag bruikbare verbetervoorstellen oplevert binnen de grenzen van historische data; wijken de resultaten af, dan wijst dat op ontbrekende procesvariabelen of nodige regelverfijning.
